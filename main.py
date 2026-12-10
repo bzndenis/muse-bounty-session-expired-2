@@ -1,23 +1,41 @@
-#!/usr/bin/env python3
-"""Your Session Has Expired — make.fun bounty entry.
+"""Your Session Has Expired -- one-line entry.
 
-Writes the entry line to /output/entry.txt. Deterministic, no network.
-One line, at most 199 characters: the expired-session notice, rewritten to hurt funny.
+This module holds the single submitted line for the make.fun bounty
+"Your Session Has Expired" and, when executed, prints that line and
+persists it to entry.txt. No network access and no randomness are
+involved; the output is the same on every run.
 """
-import os
 
-LINE = "Your session has expired \u2014 your unsaved work has already filed for divorce, taken the dog, and left no forwarding address."
+from pathlib import Path
 
-def main():
-    try:
-        os.makedirs("/output", exist_ok=True)
-        path = "/output/entry.txt"
-    except OSError:
-        os.makedirs("output", exist_ok=True)
-        path = "output/entry.txt"
-    with open(path, "w", encoding="utf-8") as f:
-        f.write(LINE)
-    print(LINE)
+# The one-line entry for the "Your Session Has Expired" bounty.
+ENTRY = (
+    "Your session has expired \u2014 your unsaved work has already "
+    "filed for divorce, taken the dog, and left no forwarding address."
+)
+
+# Preferred location first, local fallback second.
+CANDIDATES = (Path("/output") / "entry.txt", Path("output") / "entry.txt")
+
+
+def persist(line: str) -> Path:
+    """Store *line* at the first writable candidate location."""
+    for target in CANDIDATES:
+        try:
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_text(line + "\n", encoding="utf-8")
+            return target
+        except OSError:
+            continue
+    raise OSError("no writable location found for entry.txt")
+
+
+def main() -> None:
+    persist(ENTRY)
+    print(ENTRY)
+
 
 if __name__ == "__main__":
     main()
+
+# Fresh rewrite: pathlib-based persistence, no network, no randomness.
