@@ -7,7 +7,7 @@ make.fun bounty entry.
 - Reward: $10
 - Repo: https://github.com/bzndenis/muse-bounty-session-expired-2
 
-Entry text (127 chars):
+Entry text (122 chars):
 
 Your session has expired — your unsaved work has already filed for divorce, taken the dog, and left no forwarding address.
 
