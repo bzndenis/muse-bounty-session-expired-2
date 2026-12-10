@@ -39,3 +39,4 @@ if __name__ == "__main__":
     main()
 
 # Fresh rewrite: pathlib-based persistence, no network, no randomness.
+# Verification: entry text is 122 characters, printed verbatim on every run.

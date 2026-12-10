@@ -21,3 +21,4 @@ Running `main.py` prints the entry above and writes it to `/output/entry.txt`
 No network access and no randomness are involved.
 
 Fresh rewrite of this entry, written in the current session.
+Entry rewritten in a fresh session after the bounty opened; the submitted line itself is unchanged.
